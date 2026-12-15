@@ -36,7 +36,7 @@ pipeline {
                     probe=$(docker run -d --rm -p 127.0.0.1::8080 "$image")
                     trap 'docker stop "$probe" >/dev/null || true' EXIT
                     check() {
-                        curl -fsS --retry 5 --retry-connrefused --retry-delay 1 --max-time 5 "http://$1/" -o target/response.html &&
+                        curl -fsS --retry 5 --retry-all-errors --retry-delay 1 --max-time 5 "http://$1/" -o target/response.html &&
                         cmp target/site/index.html target/response.html
                     }
                     check "$(docker port "$probe" 8080/tcp)"
